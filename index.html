@@ -20,6 +20,21 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="ScoreBoard">
+
+    <script>
+        try {
+            const defaults = ['#2ec4b6', '#ff6b6b', '#a29bfe', '#feca57', '#4d96ff', '#6bcb77'];
+            const saved = JSON.parse(localStorage.getItem('flexscore_colors'));
+            const colors = defaults.map((defaultColor, index) => {
+                const color = Array.isArray(saved) ? saved[index] : null;
+                return /^#[0-9a-f]{6}$/i.test(color) ? color : defaultColor;
+            });
+            colors.forEach((color, index) => {
+                document.documentElement.style.setProperty(`--p${index + 1}-color`, color);
+            });
+            document.getElementById('meta-theme-color').setAttribute('content', colors[0]);
+        } catch (_) {}
+    </script>
     
     <style>
         :root {
@@ -62,7 +77,6 @@
             inset: 0;
             width: 100%;
             height: 100dvh;
-            transition: all 0.2s ease-out;
         }
 
         /* 2 Spieler: Zwei Zeilen */
@@ -360,7 +374,7 @@
         let scores = [0, 0, 0, 0, 0, 0];
         let currentPlayerCount = 2;
 
-        window.onload = () => {
+        document.addEventListener('DOMContentLoaded', () => {
             const savedColors = localStorage.getItem('flexscore_colors');
             if (savedColors) {
                 const parsedColors = JSON.parse(savedColors);
@@ -392,7 +406,7 @@
                 document.getElementById('playerCountSelect').value = currentPlayerCount;
             }
             changePlayerCount(currentPlayerCount);
-        };
+        });
 
         function changePlayerCount(count) {
             currentPlayerCount = parseInt(count);
@@ -406,12 +420,7 @@
                 card.style.display = i < currentPlayerCount ? 'flex' : 'none';
             }
             
-            const lastPlayerCard = document.getElementById(`card-${currentPlayerCount - 1}`);
-            document.documentElement.style.backgroundColor = getComputedStyle(lastPlayerCard).backgroundColor;
-            
-            if (themeMeta) {
-                themeMeta.setAttribute('content', playerColors[0]);
-            }
+            updateChromeColors();
             
             localStorage.setItem('flexscore_count', currentPlayerCount);
         }
@@ -421,13 +430,24 @@
             document.documentElement.style.setProperty(`--p${index + 1}-color`, color);
             localStorage.setItem('flexscore_colors', JSON.stringify(playerColors));
 
-            const lastPlayerCard = document.getElementById(`card-${currentPlayerCount - 1}`);
-            document.documentElement.style.backgroundColor = getComputedStyle(lastPlayerCard).backgroundColor;
+            updateChromeColors();
+        }
 
-            if (index === 0) {
-                document.getElementById('meta-theme-color').setAttribute('content', color);
+        function updateChromeColors() {
+            const topLeftCard = document.getElementById('card-0');
+            const topLeftColor = getComputedStyle(topLeftCard).backgroundColor;
+            document.documentElement.style.backgroundColor = topLeftColor;
+
+            const themeMeta = document.getElementById('meta-theme-color');
+            if (themeMeta) {
+                themeMeta.setAttribute('content', playerColors[0]);
             }
         }
+
+        window.addEventListener('orientationchange', () => {
+            requestAnimationFrame(updateChromeColors);
+        });
+        window.addEventListener('resize', updateChromeColors);
 
         function updateScore(idx, val) {
             scores[idx] = Math.max(0, scores[idx] + val);
