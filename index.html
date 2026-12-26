@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>MultiScore Flex</title>
+    <title>ScoreBoard</title>
     
     <link rel="manifest" href="manifest.json">
     
-    <link rel="apple-touch-icon" href="icon.png">
-    <link rel="apple-touch-icon" sizes="152x152" href="icon.png">
-    <link rel="apple-touch-icon" sizes="167x167" href="icon.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="icon.png">
+    <link rel="apple-touch-icon" href="Icon.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="Icon.png">
+    <link rel="apple-touch-icon" sizes="167x167" href="Icon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="Icon.png">
 
-    <link rel="icon" type="image/png" sizes="32x32" href="icon.png">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon.png">
-    <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="Icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="Icon.png">
+    <link rel="icon" type="image/png" sizes="512x512" href="Icon.png">
     
     <meta id="meta-theme-color" name="theme-color" content="#2ec4b6">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="MultiScore">
+    <meta name="apple-mobile-web-app-title" content="ScoreBoard">
     
     <style>
         :root {
@@ -42,22 +42,24 @@
         /* html und body bekommen einen dynamischen Farb-Fallback via JS */
         html, body {
             height: 100%;
+            height: 100dvh;
             width: 100%;
             overflow: hidden;
             position: relative;
             background-color: #1a1a1a;
         }
 
+        body {
+            background-color: transparent;
+        }
+
         /* Absolute Streckung über alle physikalischen iOS-Grenzen hinweg */
         .grid-container {
             display: grid;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            position: fixed;
+            inset: 0;
             width: 100%;
-            height: 100%;
+            height: 100dvh;
             transition: all 0.2s ease-out;
         }
 

@@ -1,7 +1,8 @@
-const CACHE_NAME = 'scoreflex-v3.1'; 
+const CACHE_NAME = 'scoreboard-v3.4';
 const ASSETS = [
   'index.html',
-  'manifest.json'
+  'manifest.json',
+  'Icon.png'
 ];
 
 self.addEventListener('install', e => {
