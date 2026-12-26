@@ -434,9 +434,10 @@
         }
 
         function updateChromeColors() {
-            const topLeftCard = document.getElementById('card-0');
-            const topLeftColor = getComputedStyle(topLeftCard).backgroundColor;
-            document.documentElement.style.backgroundColor = topLeftColor;
+            const lastVisibleCard = document.getElementById(`card-${currentPlayerCount - 1}`);
+            const bottomColor = getComputedStyle(lastVisibleCard).backgroundColor;
+
+            document.documentElement.style.backgroundColor = bottomColor;
 
             const themeMeta = document.getElementById('meta-theme-color');
             if (themeMeta) {
