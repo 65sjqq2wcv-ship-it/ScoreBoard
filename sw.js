@@ -1,4 +1,4 @@
-const CACHE_NAME = 'scoreboard-v3.4';
+const CACHE_NAME = 'scoreboard-v3.8';
 const ASSETS = [
   'index.html',
   'manifest.json',

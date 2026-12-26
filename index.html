@@ -27,6 +27,8 @@
             --p2-color: #ff6b6b; /* Koralle */
             --p3-color: #a29bfe; /* Pastell-Lila */
             --p4-color: #feca57; /* Sonnengelb */
+            --p5-color: #4d96ff;
+            --p6-color: #6bcb77;
         }
 
         * {
@@ -84,6 +86,24 @@
             grid-template-rows: 1fr 1fr;
         }
 
+        .grid-container.players-5,
+        .grid-container.players-6 {
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, 1fr);
+        }
+
+        .grid-container.players-5 #card-4 {
+            grid-column: span 2;
+        }
+
+        @media (orientation: landscape) {
+            .grid-container.players-5,
+            .grid-container.players-6 {
+                grid-template-columns: repeat(3, 1fr);
+                grid-template-rows: repeat(2, 1fr);
+            }
+        }
+
         /* Allgemeine Spieler-Kachel */
         .player-card {
             display: flex;
@@ -101,18 +121,57 @@
         .p2 { background-color: var(--p2-color); }
         .p3 { background-color: var(--p3-color); }
         .p4 { background-color: var(--p4-color); }
+        .p5 { background-color: var(--p5-color); }
+        .p6 { background-color: var(--p6-color); }
+
+        .color-picker {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            z-index: 5;
+            width: 46px;
+            height: 46px;
+            padding: 5px;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.15);
+            cursor: pointer;
+        }
+
+        .color-picker::-webkit-color-swatch-wrapper { padding: 0; }
+        .color-picker::-webkit-color-swatch { border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; }
+        .color-picker::-moz-color-swatch { border: 2px solid rgba(255, 255, 255, 0.85); border-radius: 50%; }
 
         /* SCHUTZ-PADDING FÜR DIE OBERE STATUSLEISTE / NOTCH */
         .players-2 #card-0 { padding-top: calc(20px + env(safe-area-inset-top)); }
         .players-3 #card-0, .players-3 #card-1,
-        .players-4 #card-0, .players-4 #card-1 { 
+        .players-4 #card-0, .players-4 #card-1,
+        .players-5 #card-0, .players-5 #card-1,
+        .players-6 #card-0, .players-6 #card-1 {
             padding-top: calc(20px + env(safe-area-inset-top)); 
+        }
+
+        @media (orientation: landscape) {
+            .players-5 #card-2, .players-6 #card-2 {
+                padding-top: calc(20px + env(safe-area-inset-top));
+            }
         }
 
         /* PADDING-SCHUTZ FÜR DIE UNTERE HOME-BAR GESTENSTEUERUNG */
         .players-2 #card-1 { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
         .players-3 #card-2 { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
-        .players-4 #card-2, .players-4 #card-3 { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
+        .players-4 #card-2, .players-4 #card-3,
+        .players-5 #card-4,
+        .players-6 #card-4, .players-6 #card-5 {
+            padding-bottom: calc(20px + env(safe-area-inset-bottom));
+        }
+
+        @media (orientation: landscape) {
+            .players-5 #card-3, .players-5 #card-4,
+            .players-6 #card-3, .players-6 #card-4, .players-6 #card-5 {
+                padding-bottom: calc(20px + env(safe-area-inset-bottom));
+            }
+        }
 
         .name-label {
             font-size: clamp(1.4rem, 4.5vh, 2.2rem);
@@ -158,9 +217,25 @@
         }
 
         .players-2 #card-1 .minus-btn,
+        .players-2 #card-1 .color-picker,
         .players-3 #card-2 .minus-btn,
-        .players-4 #card-2 .minus-btn, .players-4 #card-3 .minus-btn {
+        .players-3 #card-2 .color-picker,
+        .players-4 #card-2 .minus-btn, .players-4 #card-3 .minus-btn,
+        .players-4 #card-2 .color-picker, .players-4 #card-3 .color-picker,
+        .players-5 #card-4 .minus-btn, .players-5 #card-4 .color-picker,
+        .players-6 #card-4 .minus-btn, .players-6 #card-5 .minus-btn,
+        .players-6 #card-4 .color-picker, .players-6 #card-5 .color-picker {
             bottom: calc(15px + env(safe-area-inset-bottom));
+        }
+
+        @media (orientation: landscape) {
+            .players-5 #card-3 .minus-btn, .players-5 #card-3 .color-picker,
+            .players-5 #card-4 .minus-btn, .players-5 #card-4 .color-picker,
+            .players-6 #card-3 .minus-btn, .players-6 #card-3 .color-picker,
+            .players-6 #card-4 .minus-btn, .players-6 #card-4 .color-picker,
+            .players-6 #card-5 .minus-btn, .players-6 #card-5 .color-picker {
+                bottom: calc(15px + env(safe-area-inset-bottom));
+            }
         }
 
         /* Menü im Zentrum */
@@ -216,26 +291,44 @@
     <div class="grid-container players-2" id="board-grid">
         <div class="player-card p1" id="card-0" onclick="updateScore(0, 1)">
             <input type="text" class="name-label" value="Ute" onclick="event.stopPropagation()">
+            <input type="color" class="color-picker" id="color-0" aria-label="Farbe Spieler 1" value="#2ec4b6" onclick="event.stopPropagation()" oninput="changePlayerColor(0, this.value)">
             <div class="score-value" id="s0">0</div>
             <div class="minus-btn" onclick="event.stopPropagation(); updateScore(0, -1)">−</div>
         </div>
 
         <div class="player-card p2" id="card-1" onclick="updateScore(1, 1)">
             <input type="text" class="name-label" value="Michael" onclick="event.stopPropagation()">
+            <input type="color" class="color-picker" id="color-1" aria-label="Farbe Spieler 2" value="#ff6b6b" onclick="event.stopPropagation()" oninput="changePlayerColor(1, this.value)">
             <div class="score-value" id="s1">0</div>
             <div class="minus-btn" onclick="event.stopPropagation(); updateScore(1, -1)">−</div>
         </div>
 
         <div class="player-card p3" id="card-2" onclick="updateScore(2, 1)" style="display: none;">
             <input type="text" class="name-label" value="Spieler 3" onclick="event.stopPropagation()">
+            <input type="color" class="color-picker" id="color-2" aria-label="Farbe Spieler 3" value="#a29bfe" onclick="event.stopPropagation()" oninput="changePlayerColor(2, this.value)">
             <div class="score-value" id="s2">0</div>
             <div class="minus-btn" onclick="event.stopPropagation(); updateScore(2, -1)">−</div>
         </div>
 
         <div class="player-card p4" id="card-3" onclick="updateScore(3, 1)" style="display: none;">
             <input type="text" class="name-label" value="Spieler 4" onclick="event.stopPropagation()">
+            <input type="color" class="color-picker" id="color-3" aria-label="Farbe Spieler 4" value="#feca57" onclick="event.stopPropagation()" oninput="changePlayerColor(3, this.value)">
             <div class="score-value" id="s3">0</div>
             <div class="minus-btn" onclick="event.stopPropagation(); updateScore(3, -1)">−</div>
+        </div>
+
+        <div class="player-card p5" id="card-4" onclick="updateScore(4, 1)" style="display: none;">
+            <input type="text" class="name-label" value="Spieler 5" onclick="event.stopPropagation()">
+            <input type="color" class="color-picker" id="color-4" aria-label="Farbe Spieler 5" value="#4d96ff" onclick="event.stopPropagation()" oninput="changePlayerColor(4, this.value)">
+            <div class="score-value" id="s4">0</div>
+            <div class="minus-btn" onclick="event.stopPropagation(); updateScore(4, -1)">−</div>
+        </div>
+
+        <div class="player-card p6" id="card-5" onclick="updateScore(5, 1)" style="display: none;">
+            <input type="text" class="name-label" value="Spieler 6" onclick="event.stopPropagation()">
+            <input type="color" class="color-picker" id="color-5" aria-label="Farbe Spieler 6" value="#6bcb77" onclick="event.stopPropagation()" oninput="changePlayerColor(5, this.value)">
+            <div class="score-value" id="s5">0</div>
+            <div class="minus-btn" onclick="event.stopPropagation(); updateScore(5, -1)">−</div>
         </div>
     </div>
 
@@ -244,18 +337,38 @@
             <option value="2">2 Spieler</option>
             <option value="3">3 Spieler</option>
             <option value="4">4 Spieler</option>
+            <option value="5">5 Spieler</option>
+            <option value="6">6 Spieler</option>
         </select>
         <button class="control-btn" onclick="resetAll()" title="Reset">↻</button>
     </div>
 
     <script>
-        let scores = [0, 0, 0, 0];
+        const defaultPlayerColors = ['#2ec4b6', '#ff6b6b', '#a29bfe', '#feca57', '#4d96ff', '#6bcb77'];
+        let playerColors = [...defaultPlayerColors];
+        let scores = [0, 0, 0, 0, 0, 0];
         let currentPlayerCount = 2;
 
         window.onload = () => {
+            const savedColors = localStorage.getItem('flexscore_colors');
+            if (savedColors) {
+                const parsedColors = JSON.parse(savedColors);
+                if (Array.isArray(parsedColors)) {
+                    playerColors = defaultPlayerColors.map((defaultColor, index) => {
+                        const color = parsedColors[index];
+                        return typeof color === 'string' && /^#[0-9a-f]{6}$/i.test(color) ? color : defaultColor;
+                    });
+                }
+            }
+
+            playerColors.forEach((color, index) => {
+                document.documentElement.style.setProperty(`--p${index + 1}-color`, color);
+                document.getElementById(`color-${index}`).value = color;
+            });
+
             const savedScores = localStorage.getItem('flexscore_values');
             if (savedScores) {
-                scores = JSON.parse(savedScores);
+                scores = [...JSON.parse(savedScores), 0, 0].slice(0, 6);
                 scores.forEach((s, i) => {
                     const el = document.getElementById(`s${i}`);
                     if(el) el.innerText = s;
@@ -277,27 +390,32 @@
             
             grid.className = `grid-container players-${currentPlayerCount}`;
             
-            for (let i = 0; i < 4; i++) {
+            for (let i = 0; i < 6; i++) {
                 const card = document.getElementById(`card-${i}`);
                 card.style.display = i < currentPlayerCount ? 'flex' : 'none';
             }
             
-            // DER IOS SAFE-AREA-FIX:
-            // Wir färben das HTML-Dokument im Hintergrund dynamisch in der Farbe des untersten Spielers ein.
-            // Damit ist ein schwarzer Balken technisch unmöglich.
-            if (currentPlayerCount === 2) {
-                document.documentElement.style.backgroundColor = '#ff6b6b'; // Koralle (Michael)
-            } else if (currentPlayerCount === 3) {
-                document.documentElement.style.backgroundColor = '#a29bfe'; // Lila (Spieler 3)
-            } else if (currentPlayerCount === 4) {
-                document.documentElement.style.backgroundColor = '#feca57'; // Gelb (Spieler 4)
-            }
+            const lastPlayerCard = document.getElementById(`card-${currentPlayerCount - 1}`);
+            document.documentElement.style.backgroundColor = getComputedStyle(lastPlayerCard).backgroundColor;
             
             if (themeMeta) {
-                themeMeta.setAttribute('content', '#2ec4b6'); // Statusleiste oben bleibt Türkis
+                themeMeta.setAttribute('content', playerColors[0]);
             }
             
             localStorage.setItem('flexscore_count', currentPlayerCount);
+        }
+
+        function changePlayerColor(index, color) {
+            playerColors[index] = color;
+            document.documentElement.style.setProperty(`--p${index + 1}-color`, color);
+            localStorage.setItem('flexscore_colors', JSON.stringify(playerColors));
+
+            const lastPlayerCard = document.getElementById(`card-${currentPlayerCount - 1}`);
+            document.documentElement.style.backgroundColor = getComputedStyle(lastPlayerCard).backgroundColor;
+
+            if (index === 0) {
+                document.getElementById('meta-theme-color').setAttribute('content', color);
+            }
         }
 
         function updateScore(idx, val) {
