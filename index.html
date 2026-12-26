@@ -85,12 +85,16 @@
             grid-template-columns: 1fr 1fr;
             grid-template-rows: 1fr 1fr;
         }
+        .grid-container.players-4 #card-2 { grid-column: 1; grid-row: 2; }
+        .grid-container.players-4 #card-3 { grid-column: 2; grid-row: 2; }
 
         .grid-container.players-5,
         .grid-container.players-6 {
             grid-template-columns: 1fr 1fr;
             grid-template-rows: repeat(3, 1fr);
         }
+        .grid-container.players-6 #card-4 { grid-column: 1; grid-row: 3; }
+        .grid-container.players-6 #card-5 { grid-column: 2; grid-row: 3; }
 
         .grid-container.players-5 #card-4 {
             grid-column: span 2;
@@ -102,6 +106,13 @@
                 grid-template-columns: repeat(3, 1fr);
                 grid-template-rows: repeat(2, 1fr);
             }
+
+            .grid-container.players-6 #card-0 { grid-column: 1; grid-row: 1; }
+            .grid-container.players-6 #card-1 { grid-column: 2; grid-row: 1; }
+            .grid-container.players-6 #card-2 { grid-column: 3; grid-row: 1; }
+            .grid-container.players-6 #card-3 { grid-column: 1; grid-row: 2; }
+            .grid-container.players-6 #card-4 { grid-column: 2; grid-row: 2; }
+            .grid-container.players-6 #card-5 { grid-column: 3; grid-row: 2; }
         }
 
         /* Allgemeine Spieler-Kachel */
