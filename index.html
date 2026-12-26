@@ -67,7 +67,7 @@
         }
 
         body {
-            background-color: transparent;
+            background-color: #1a1a1a;
         }
 
         /* Absolute Streckung über alle physikalischen iOS-Grenzen hinweg */
@@ -438,6 +438,7 @@
             const bottomColor = getComputedStyle(lastVisibleCard).backgroundColor;
 
             document.documentElement.style.backgroundColor = bottomColor;
+            document.body.style.backgroundColor = bottomColor;
 
             const themeMeta = document.getElementById('meta-theme-color');
             if (themeMeta) {
