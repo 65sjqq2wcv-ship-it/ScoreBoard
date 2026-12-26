@@ -18,22 +18,17 @@
     
     <meta id="meta-theme-color" name="theme-color" content="#2ec4b6">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta id="apple-status-bar-style" name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="ScoreBoard">
 
     <script>
-        try {
-            const defaults = ['#2ec4b6', '#ff6b6b', '#a29bfe', '#feca57', '#4d96ff', '#6bcb77'];
-            const saved = JSON.parse(localStorage.getItem('flexscore_colors'));
-            const colors = defaults.map((defaultColor, index) => {
-                const color = Array.isArray(saved) ? saved[index] : null;
-                return /^#[0-9a-f]{6}$/i.test(color) ? color : defaultColor;
-            });
-            colors.forEach((color, index) => {
-                document.documentElement.style.setProperty(`--p${index + 1}-color`, color);
-            });
-            document.getElementById('meta-theme-color').setAttribute('content', colors[0]);
-        } catch (_) {}
+        function applySystemChromeTheme() {
+            const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const chromeColor = dark ? '#000000' : '#ffffff';
+            document.getElementById('meta-theme-color').setAttribute('content', chromeColor);
+            document.getElementById('apple-status-bar-style').setAttribute('content', dark ? 'black' : 'default');
+        }
+        applySystemChromeTheme();
     </script>
     
     <style>
@@ -63,11 +58,17 @@
             width: 100%;
             overflow: hidden;
             position: relative;
-            background-color: #1a1a1a;
+            background-color: #ffffff;
         }
 
         body {
-            background-color: #1a1a1a;
+            background-color: #ffffff;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html, body {
+                background-color: #000000;
+            }
         }
 
         /* Absolute Streckung über alle physikalischen iOS-Grenzen hinweg */
@@ -434,22 +435,23 @@
         }
 
         function updateChromeColors() {
-            const lastVisibleCard = document.getElementById(`card-${currentPlayerCount - 1}`);
-            const bottomColor = getComputedStyle(lastVisibleCard).backgroundColor;
+            const dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const chromeColor = dark ? '#000000' : '#ffffff';
 
-            document.documentElement.style.backgroundColor = bottomColor;
-            document.body.style.backgroundColor = bottomColor;
+            document.documentElement.style.backgroundColor = chromeColor;
+            document.body.style.backgroundColor = chromeColor;
 
-            const themeMeta = document.getElementById('meta-theme-color');
-            if (themeMeta) {
-                themeMeta.setAttribute('content', playerColors[0]);
-            }
+            document.getElementById('meta-theme-color').setAttribute('content', chromeColor);
+            document.getElementById('apple-status-bar-style').setAttribute('content', dark ? 'black' : 'default');
         }
 
         window.addEventListener('orientationchange', () => {
             requestAnimationFrame(updateChromeColors);
         });
         window.addEventListener('resize', updateChromeColors);
+
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        systemTheme.addEventListener('change', updateChromeColors);
 
         function updateScore(idx, val) {
             scores[idx] = Math.max(0, scores[idx] + val);
